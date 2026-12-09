@@ -58,7 +58,7 @@ The main objective of FoodMan is to develop a digital restaurant platform that s
 
 Third-Year B.Sc. Computer Science Student
 
-GitHub:[Your GitHub Profile](https://github.com/)](https://github.com/Krishna-yadav60)
+GitHub:(https://github.com/)](https://github.com/Krishna-yadav60)
 
 ## 📄 License
 
