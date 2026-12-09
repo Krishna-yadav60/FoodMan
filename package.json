@@ -1,0 +1,12 @@
+{
+  "name": "foodman-restaurant",
+  "version": "2.0.0",
+  "description": "FoodMan Restaurant Menu, Private Ordering, Payment Gateway & Owner/Developer Admin Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

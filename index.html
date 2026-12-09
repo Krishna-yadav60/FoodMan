@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FoodMan - Authentic local restaurant serving delicious, handcrafted dishes, starters, curries, pastas, and royal desserts. Order online or reserve your table.">
+    <!-- Remixicon Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet"/>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <title>FoodMan - Fresh, Authentic & Delicious Food</title>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION BAR (ALWAYS ACCESSIBLE) ==================== -->
+    <nav>
+        <div class="nav__wrapper">
+            <div class="logo nav__logo">
+                <a href="#home">
+                    <i class="ri-restaurant-2-fill"></i>
+                    Food <span>man</span>
+                </a>
+            </div>
+
+            <ul class="nav__links" id="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#special">Specials</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#chef">Chef</a></li>
+                <li><a href="#client">Reviews</a></li>
+                <li><a href="#reservation">Reserve Table</a></li>
+                <li><a href="#contact">Contact</a></li>   
+            </ul>
+
+            <div class="nav_actions">
+                <button class="nav-icon-btn" id="track-order-nav-btn" title="Track My Private Order" aria-label="Track My Order">
+                    <i class="ri-route-line"></i>
+                </button>
+                <a href="#admin" class="nav-icon-btn" id="admin-nav-btn" title="Owner / Developer Admin Portal" aria-label="Admin Portal">
+                    <i class="ri-shield-keyhole-line"></i>
+                </a>
+                <button class="cart-btn" id="cart-toggle-btn" aria-label="Open Shopping Cart">
+                    <i class="ri-shopping-bag-fill"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+                <button class="nav__menu__btn" id="menu-btn" aria-label="Toggle navigation menu">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN PAGE VIEWS (SPA MODE: ONE PAGE AT A TIME) ==================== -->
+    <main id="main-content">
+
+        <!-- ==================== 1. HOME PAGE ==================== -->
+        <div class="page-view active-page" id="page-home">
+            <div class="section__container header__container" id="home">
+                <div class="header__content">
+                    <div class="hero-pill">
+                        <i class="ri-sparkling-fill"></i> #1 Rated Local Restaurant in Town
+                    </div>
+                    <h1>Meet, Eat & Enjoy The <span>True Taste</span></h1>
+                    <p class="section__description">
+                        Discover the true essence of culinary delight as you savor authentic flavors crafted with passion, tradition, and the freshest farm-to-table ingredients.
+                    </p>
+                    <div class="header__btn-group">
+                        <a href="#menu" class="btn">
+                            <i class="ri-restaurant-line"></i> Order Online
+                        </a>
+                        <a href="#reservation" class="btn btn-secondary">
+                            <i class="ri-calendar-check-line"></i> Book a Table
+                        </a>
+                    </div>
+                    <div class="hero__features">
+                        <div class="hero__feature-item">
+                            <i class="ri-timer-flash-line"></i>
+                            <span>30 Min Delivery</span>
+                        </div>
+                        <div class="hero__feature-item">
+                            <i class="ri-shield-check-line"></i>
+                            <span>100% Fresh & Hygienic</span>
+                        </div>
+                        <div class="hero__feature-item">
+                            <i class="ri-award-line"></i>
+                            <span>Award-Winning Chefs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header__image-wrapper">
+                    <div class="header__image">
+                        <img src="hero-food.jpeg" alt="Gourmet Burger and Platter Dish" onerror="this.src='assests.jpeg'">
+                    </div>
+                    <div class="hero-float-card">
+                        <i class="ri-star-smile-fill"></i>
+                        <div>
+                            <h5>4.9 / 5.0 Rating</h5>
+                            <p>Over 1,500+ happy diners</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Home Features Cards -->
+            <div class="section__container" style="padding-top: 1rem;">
+                <div class="banner__container">
+                    <div class="banner__card">
+                        <span class="banner__icon"><i class="ri-bowl-fill"></i></span>
+                        <h4>Easy Online Ordering</h4>
+                        <p>Browse our diverse menu with live search, custom filters, and place orders in seconds.</p>
+                        <a href="#menu">
+                            Explore Menu <span><i class="ri-arrow-right-line"></i></span>
+                        </a>
+                    </div>
+                    <div class="banner__card">
+                        <span class="banner__icon"><i class="ri-truck-fill"></i></span>
+                        <h4>Fast & Hot Delivery</h4>
+                        <p>Piping hot food delivered straight to your doorstep with real-time order tracking.</p>
+                        <a href="#menu">
+                            Order Delivery <span><i class="ri-arrow-right-line"></i></span>
+                        </a>
+                    </div>
+                    <div class="banner__card">
+                        <span class="banner__icon"><i class="ri-star-smile-fill"></i></span>
+                        <h4>5-Star Dining Experience</h4>
+                        <p>Relax in our welcoming ambience with exceptional hospitality and reserved tables.</p>
+                        <a href="#reservation">
+                            Book a Table <span><i class="ri-arrow-right-line"></i></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Promo Strip -->
+                <div class="home-promo-strip">
+                    <div>
+                        <h4>Looking for Chef's Recommendations?</h4>
+                        <p>Check out our bestselling Chicken Masaledar, White Sauce Pasta, and Royal Malai Kofta.</p>
+                    </div>
+                    <a href="#special" class="btn">
+                        View Specials <span><i class="ri-arrow-right-line"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 2. SPECIALS PAGE ==================== -->
+        <div class="page-view" id="page-special">
+            <div class="section__container" id="special">
+                <p class="section__subtitle">Chef's Signature Recommendations</p>
+                <h2 class="section__header">Our Special Dishes</h2>
+                <p class="section__description">
+                    Each dish promises an unforgettable dining experience, blending innovation with tradition to delight your senses.
+                </p>
+
+                <div class="special__grid">
+                    <!-- Special Dish 1 -->
+                    <div class="special__card">
+                        <div class="special__img-box">
+                            <img src="chicken-masaledar.jpeg" alt="Chicken Masaledar" onerror="this.src='assests.jpeg'">
+                        </div>
+                        <h4>Chicken Masaledar</h4>
+                        <p>
+                            Brace yourself, spice lovers — tender juicy chicken simmered in our rich fiery masala gravy, packed with aromatic freshly-ground spices.
+                        </p>
+                        <div class="special__rating">
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                        </div>
+                        <div class="special__footer">
+                            <p class="price">$12.50</p>
+                            <button class="btn btn-sm">
+                                <i class="ri-shopping-bag-3-line"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Special Dish 2 -->
+                    <div class="special__card">
+                        <div class="special__img-box">
+                            <img src="white-sauce-pasta.jpeg" alt="White Sauce Pasta" onerror="this.src='assests.jpeg'">
+                        </div>
+                        <h4>White Sauce Pasta</h4>
+                        <p>
+                            Say hello to the pasta of your dreams! Perfectly cooked penne smothered in a rich, velvety, cheesy white sauce with crunchy garden vegetables and herbs.
+                        </p>
+                        <div class="special__rating">
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                        </div>
+                        <div class="special__footer">
+                            <p class="price">$11.75</p>
+                            <button class="btn btn-sm">
+                                <i class="ri-shopping-bag-3-line"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Special Dish 3 -->
+                    <div class="special__card">
+                        <div class="special__img-box">
+                            <img src="malai-kofta.jpeg" alt="Malai Kofta" onerror="this.src='assests.jpeg'">
+                        </div>
+                        <h4>Malai Kofta</h4>
+                        <p>
+                            Soft, golden paneer dumplings in a silky, royal cashew-tomato cream gravy topped with butter swirl and fresh coriander.
+                        </p>
+                        <div class="special__rating">
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                            <span><i class="ri-star-fill"></i></span>
+                        </div>
+                        <div class="special__footer">
+                            <p class="price">$11.75</p>
+                            <button class="btn btn-sm">
+                                <i class="ri-shopping-bag-3-line"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="home-promo-strip" style="margin-top: 3.5rem;">
+                    <div>
+                        <h4>Want to explore more delicious choices?</h4>
+                        <p>Browse our complete catalog of starters, main curries, breads, pastas, and desserts.</p>
+                    </div>
+                    <a href="#menu" class="btn">
+                        Explore Full Menu <span><i class="ri-arrow-right-line"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 3. FULL MENU PAGE ==================== -->
+        <div class="page-view" id="page-menu">
+            <div class="section__container" id="menu">
+                <p class="section__subtitle">Explore Flavors</p>
+                <h2 class="section__header">Discover Our Full Menu</h2>
+                <p class="section__description">
+                    From sizzling tandoori starters and royal gravies to creamy Italian pastas and decadent sweets — find your favorite dish.
+                </p>
+
+                <div class="menu__controls">
+                    <!-- Search bar -->
+                    <div class="menu__search-bar">
+                        <i class="ri-search-line"></i>
+                        <input type="text" id="menu-search" class="menu__search-input" placeholder="Search dishes by name or ingredients...">
+                    </div>
+
+                    <!-- Category Filters -->
+                    <div class="menu__categories">
+                        <button class="filter-btn active" data-category="all">
+                            <i class="ri-apps-line"></i> All Items
+                        </button>
+                        <button class="filter-btn" data-category="starters">
+                            <i class="ri-restaurant-2-line"></i> Starters & Snacks
+                        </button>
+                        <button class="filter-btn" data-category="mains">
+                            <i class="ri-bowl-fill"></i> Main Course
+                        </button>
+                        <button class="filter-btn" data-category="pasta">
+                            <i class="ri-goblet-line"></i> Pasta & Pizza
+                        </button>
+                        <button class="filter-btn" data-category="breads">
+                            <i class="ri-bread-line"></i> Biryani & Breads
+                        </button>
+                        <button class="filter-btn" data-category="desserts">
+                            <i class="ri-cake-3-line"></i> Royal Desserts
+                        </button>
+                        <button class="filter-btn" data-category="drinks">
+                            <i class="ri-cup-line"></i> Drinks & Shakes
+                        </button>
+                    </div>
+
+                    <!-- Dietary filter -->
+                    <div class="menu__diet-filters">
+                        <button class="diet-btn active" data-diet="all">All Diets</button>
+                        <button class="diet-btn" data-diet="veg">🌱 Pure Veg</button>
+                        <button class="diet-btn" data-diet="non-veg">🍗 Non-Veg</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Active Store Offer Banner (controlled by Owner only) -->
+                <div class="store-offer-banner" id="store-offer-banner" style="display: none;"></div>
+
+                <!-- Dynamic Menu Grid -->
+                <div class="menu__grid" id="menu-grid">
+                    <!-- Injected dynamically by script.js -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 4. ABOUT PAGE ==================== -->
+        <div class="page-view" id="page-about">
+            <div class="section__container explore__container" id="about">
+                <div class="explore__image">
+                    <img src="indian-food-tray.jpeg" alt="Variety of Indian Food on a Tray" onerror="this.src='assests.jpeg'">
+                </div>
+                <div class="explore__content">
+                    <p class="section__subtitle" style="text-align: left;">Our Culinary Philosophy</p>
+                    <h2 class="section__header" style="text-align: left;">
+                        We Serve Healthy and Tasty Food
+                    </h2>
+                    <p class="section__description" style="text-align: left; margin-inline: 0;">
+                        Indulge guilt-free with our unwavering commitment to serving wholesome, delicious meals. 
+                        Our recipes balance time-honored traditions, nutritional goodness, and bold flavors so that every single bite nourishes your body and soul.
+                    </p>
+                    <div class="explore__highlights">
+                        <div class="explore__highlight-card">
+                            <h5>100% Natural Spices</h5>
+                            <p>Ground in-house every morning without artificial colors or preservatives.</p>
+                        </div>
+                        <div class="explore__highlight-card">
+                            <h5>Farm-to-Table Fresh</h5>
+                            <p>Crisp seasonal vegetables and ethically sourced meats from local producers.</p>
+                        </div>
+                        <div class="explore__highlight-card">
+                            <h5>Zero Compromise Hygiene</h5>
+                            <p>Spotless kitchens adhering to strict safety and sanitation standards.</p>
+                        </div>
+                        <div class="explore__highlight-card">
+                            <h5>Heritage Recipes</h5>
+                            <p>Passed down generations and refined to modern perfection.</p>
+                        </div>
+                    </div>
+                    <div class="explore_btn" style="margin-top: 1.5rem;">
+                        <a href="#menu" class="btn">
+                            Order Your Meal Now <span><i class="ri-arrow-right-line"></i></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 5. CHEF PAGE ==================== -->
+        <div class="page-view" id="page-chef">
+            <div class="chef">
+                <img src="spices-bg.jpeg" alt="Assorted Fragrant Spices" class="chef__bg" onerror="this.style.display='none'">
+                <div class="section__container chef__container">
+                    <div class="chef__image">
+                        <img src="chef-portrait.jpeg" alt="Executive Chef in Kitchen" onerror="this.src='assests.jpeg'">
+                    </div>
+                    <div class="chef__content">
+                        <p class="section__subtitle" style="text-align: left;">Mastery in Every Dish</p>
+                        <h2 class="section__header">Cooked By the Best Chefs in the World</h2>
+                        <p class="section__description">
+                            Embark on a gastronomic journey with FoodMan, where every bite tells a story and every recipe is crafted to perfection with heartfelt passion.
+                        </p>
+                        <ul class="chef__list">
+                            <li>
+                                <span><i class="ri-checkbox-circle-fill"></i></span>
+                                Savour culinary brilliance and perfected flavor combinations.
+                            </li>
+                            <li>
+                                <span><i class="ri-checkbox-circle-fill"></i></span>
+                                Experience innovative creations with meticulous attention to detail.
+                            </li>
+                            <li>
+                                <span><i class="ri-checkbox-circle-fill"></i></span>
+                                Enjoy dishes prepared with an unwavering commitment to authenticity.
+                            </li>
+                        </ul>
+                        <div class="chef__signature">
+                            <div class="chef__signature-text">
+                                <h5>Chef Antonio & Chef Rahul</h5>
+                                <p>Executive Culinary Masters at FoodMan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 6. REVIEWS / CLIENT PAGE ==================== -->
+        <div class="page-view" id="page-client">
+            <div class="section__container" id="client">
+                <p class="section__subtitle">Customer Testimonials</p>
+                <h2 class="section__header">What Our Food Lovers Say</h2>
+                <p class="section__description">
+                    Over 10,000+ happy meals served. Here is what real food lovers from our neighborhood have to say about FoodMan.
+                </p>
+
+                <div class="client__grid">
+                    <!-- Testimonial 1 -->
+                    <div class="client__card">
+                        <div class="client__stars">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                        <p>
+                            "The Chicken Masaledar is hands down the best curry in town! Rich, fiery, and packed with tender chicken. Delivery was on my porch in 25 minutes flat!"
+                        </p>
+                        <div class="client__user">
+                            <div class="client__avatar">SM</div>
+                            <div>
+                                <h5>Samantha Miller</h5>
+                                <span>Verified Foodie & Local Guide</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="client__card">
+                        <div class="client__stars">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                        <p>
+                            "The White Sauce Pasta is pure comfort food heaven! Cheesy, perfectly balanced, and not greasy. My kids demand FoodMan every Friday night without fail."
+                        </p>
+                        <div class="client__user">
+                            <div class="client__avatar">DK</div>
+                            <div>
+                                <h5>David Kim</h5>
+                                <span>Regular Customer</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="client__card">
+                        <div class="client__stars">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                        <p>
+                            "Their Malai Kofta and Garlic Butter Naan made our anniversary dinner exceptional. Softest paneer koftas with velvety cashew gravy. Exceptional hospitality!"
+                        </p>
+                        <div class="client__user">
+                            <div class="client__avatar">PS</div>
+                            <div>
+                                <h5>Pooja Sharma</h5>
+                                <span>Food Critic & Blogger</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 7. TABLE RESERVATION PAGE ==================== -->
+        <div class="page-view" id="page-reservation">
+            <div class="section__container" id="reservation">
+                <p class="section__subtitle">Dine With Us</p>
+                <h2 class="section__header">Book Your Table</h2>
+                <p class="section__description">
+                    Planning a lunch date, family get-together, or birthday celebration? Reserve your table in seconds and enjoy zero wait time.
+                </p>
+
+                <div class="reservation__wrapper">
+                    <div class="reservation__info">
+                        <div>
+                            <h3>Table <span>Reservations</span></h3>
+                            <p>
+                                Skip the line! Let us prepare your table and welcome you with an extraordinary culinary experience.
+                            </p>
+                            <div class="reservation__perks">
+                                <div class="reservation__perk-item">
+                                    <i class="ri-vip-crown-line"></i>
+                                    <div>
+                                        <strong>Complimentary Welcome Drink</strong>
+                                        <p style="margin:0; font-size:0.8rem; color:#a1a1aa;">For all advance online table bookings</p>
+                                    </div>
+                                </div>
+                                <div class="reservation__perk-item">
+                                    <i class="ri-time-line"></i>
+                                    <div>
+                                        <strong>Zero Waiting Time</strong>
+                                        <p style="margin:0; font-size:0.8rem; color:#a1a1aa;">Guaranteed ready table upon your arrival</p>
+                                    </div>
+                                </div>
+                                <div class="reservation__perk-item">
+                                    <i class="ri-cake-2-line"></i>
+                                    <div>
+                                        <strong>Celebration Specials</strong>
+                                        <p style="margin:0; font-size:0.8rem; color:#a1a1aa;">Custom cakes and decor on birthdays & anniversaries</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; font-size: 0.85rem; color: #a1a1aa;">
+                            <i class="ri-phone-line"></i> Urgent booking? Call us directly: <strong>+1 (555) 234-5678</strong>
+                        </div>
+                    </div>
+
+                    <div class="reservation__form-box">
+                        <form class="reservation__form" id="reservation-form">
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="resName">Full Name *</label>
+                                    <input type="text" id="resName" name="resName" class="form-control" placeholder="e.g. Alex Johnson" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="resPhone">Phone Number *</label>
+                                    <input type="tel" id="resPhone" name="resPhone" class="form-control" placeholder="+1 (555) 000-0000" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="resDate">Reservation Date *</label>
+                                    <input type="date" id="resDate" name="resDate" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="resTime">Preferred Time Slot *</label>
+                                    <select id="resTime" name="resTime" class="form-control" required>
+                                        <option value="12:00 PM">12:00 PM (Lunch)</option>
+                                        <option value="1:00 PM">1:00 PM (Lunch)</option>
+                                        <option value="2:00 PM">2:00 PM (Lunch)</option>
+                                        <option value="6:30 PM">6:30 PM (Dinner)</option>
+                                        <option value="7:30 PM" selected>7:30 PM (Dinner)</option>
+                                        <option value="8:30 PM">8:30 PM (Dinner)</option>
+                                        <option value="9:30 PM">9:30 PM (Dinner)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="resGuests">Number of Guests *</label>
+                                    <select id="resGuests" name="resGuests" class="form-control" required>
+                                        <option value="1 Guest">1 Person</option>
+                                        <option value="2 Guests" selected>2 Persons</option>
+                                        <option value="3-4 Guests">3 - 4 Persons</option>
+                                        <option value="5-6 Guests">5 - 6 Persons</option>
+                                        <option value="7+ Guests (Party)">7+ Persons (Party)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="resOccasion">Occasion / Seating</label>
+                                    <select id="resOccasion" name="resOccasion" class="form-control">
+                                        <option value="Casual Dining">Casual Dining</option>
+                                        <option value="Birthday">Birthday Celebration</option>
+                                        <option value="Anniversary">Anniversary</option>
+                                        <option value="Business Lunch">Business Lunch</option>
+                                        <option value="Window Table">Window Table Preferred</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resNotes">Special Requests (Optional)</label>
+                                <input type="text" id="resNotes" name="resNotes" class="form-control" placeholder="Allergies, high chair, dietary notes...">
+                            </div>
+
+                            <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;">
+                                <i class="ri-check-line"></i> Confirm Reservation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 8. CONTACT PAGE ==================== -->
+        <div class="page-view" id="page-contact">
+            <div class="section__container" id="contact">
+                <p class="section__subtitle">Get in Touch</p>
+                <h2 class="section__header">Visit Us & Contact</h2>
+                <p class="section__description">
+                    Have questions about ingredients, catering inquiries, or feedback? Reach out to our friendly staff anytime.
+                </p>
+
+                <div class="contact__grid">
+                    <div class="contact__info">
+                        <div class="contact__card">
+                            <i class="ri-map-pin-2-fill"></i>
+                            <h4>Our Location</h4>
+                            <p>42 Flavor Street, Gourmet Plaza, Suite 101, Downtown</p>
+                        </div>
+                        <div class="contact__card">
+                            <i class="ri-phone-fill"></i>
+                            <h4>Phone Numbers</h4>
+                            <p>+1 (555) 234-5678<br>+1 (555) 987-6543</p>
+                        </div>
+                        <div class="contact__card">
+                            <i class="ri-time-fill"></i>
+                            <h4>Working Hours</h4>
+                            <p>Mon - Sun: 11:00 AM – 11:00 PM<br>Kitchen open all 7 days</p>
+                        </div>
+                        <div class="contact__card">
+                            <i class="ri-mail-fill"></i>
+                            <h4>Email Support</h4>
+                            <p>hello@foodmanrestaurant.com<br>orders@foodman.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact__form-card">
+                        <h3 style="margin-bottom: 1.25rem; font-size: 1.35rem;">Send Us a Message</h3>
+                        <form id="contact-form" class="reservation__form">
+                            <div class="form-group">
+                                <label for="contactName">Your Name *</label>
+                                <input type="text" id="contactName" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email Address *</label>
+                                <input type="email" id="contactEmail" class="form-control" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <input type="text" id="contactSubject" class="form-control" placeholder="Catering, feedback, inquiry...">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Your Message *</label>
+                                <textarea id="contactMessage" rows="4" class="form-control" placeholder="How can we assist you?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">
+                                <i class="ri-send-plane-fill"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 9. PRIVATE ADMIN & DEVELOPER PORTAL ==================== -->
+        <div class="page-view" id="page-admin">
+            <div class="section__container" id="admin">
+                <!-- Locked Login Gate (shown when unauthenticated) -->
+                <div class="admin-login-wrapper" id="admin-login-view">
+                    <div class="admin-login-card">
+                        <div class="admin-login-icon">
+                            <i class="ri-shield-keyhole-fill"></i>
+                        </div>
+                        <p class="section__subtitle">Restricted Access</p>
+                        <h2>Owner &amp; Developer Portal</h2>
+                        <p class="admin-login-desc">
+                            Private orders, pricing, owner discounts, and payment gateway keys are strictly protected. Sign in with your staff account.
+                        </p>
+                        <form id="admin-login-form" class="reservation__form">
+                            <div class="form-group">
+                                <label for="adminUsername">Staff Username *</label>
+                                <input type="text" id="adminUsername" name="username" class="form-control" placeholder="owner or developer" autocomplete="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminPassword">Password *</label>
+                                <input type="password" id="adminPassword" name="password" class="form-control" placeholder="Enter secure password" autocomplete="current-password" required>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;">
+                                <i class="ri-lock-unlock-line"></i> Unlock Portal
+                            </button>
+                            <div style="text-align: center; margin-top: 0.75rem;">
+                                <button type="button" class="link-btn" id="open-recovery-btn">
+                                    Forgot Username or Password? (Email to Owner)
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Staff Recovery View (Owner Email OTP / Link Reset) -->
+                        <div id="admin-recovery-panel" style="display: none; text-align: left;">
+                            <form id="forgot-credentials-form" class="reservation__form">
+                                <div class="form-group">
+                                    <label for="recRole">Account to Recover *</label>
+                                    <select id="recRole" class="form-control">
+                                        <option value="owner">Restaurant Owner</option>
+                                        <option value="developer">Developer</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="recEmail">Registered Owner Email Address *</label>
+                                    <input type="email" id="recEmail" class="form-control" placeholder="Enter owner recovery email" required>
+                                </div>
+                                <button type="submit" class="btn btn-sm" style="width: 100%;">
+                                    <i class="ri-mail-send-line"></i> Send Reset Email to Owner
+                                </button>
+                            </form>
+
+                            <hr style="margin: 1.25rem 0; border: none; border-top: 1px dashed var(--border-subtle);">
+
+                            <form id="reset-credentials-form" class="reservation__form">
+                                <div class="form-group">
+                                    <label for="resetCodeOrToken">6-Digit Code or Email Reset Token *</label>
+                                    <input type="text" id="resetCodeOrToken" class="form-control mono-input" placeholder="6-digit code from owner email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="resetNewUsername">New Username (leave blank to keep current)</label>
+                                    <input type="text" id="resetNewUsername" class="form-control" placeholder="New username (min 3 chars)">
+                                </div>
+                                <div class="form-group-row">
+                                    <div class="form-group">
+                                        <label for="resetNewPassword">New Password *</label>
+                                        <input type="password" id="resetNewPassword" class="form-control" minlength="8" placeholder="Min 8 characters" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="resetConfirmPassword">Confirm Password *</label>
+                                        <input type="password" id="resetConfirmPassword" class="form-control" minlength="8" placeholder="Repeat password" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-sm" style="width: 100%;">
+                                    <i class="ri-key-line"></i> Verify &amp; Update Credentials
+                                </button>
+                            </form>
+
+                            <div style="text-align: center; margin-top: 0.9rem;">
+                                <button type="button" class="link-btn" id="back-to-login-btn">
+                                    &larr; Back to Staff Login
+                                </button>
+                            </div>
+                        </div>
+                        <p class="admin-security-note">
+                            <i class="ri-information-line"></i> Protected by server-side cryptographic sessions. Customers cannot view private orders or gateway keys.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Authenticated Admin Dashboard (hidden until authenticated) -->
+                <div class="admin-dashboard" id="admin-dashboard-view" style="display: none;">
+                    <div class="admin-topbar">
+                        <div>
+                            <div class="admin-role-pill" id="admin-role-pill">
+                                <i class="ri-vip-crown-fill"></i> <span id="admin-role-label">Owner</span>
+                            </div>
+                            <h2 style="margin-top: 0.35rem;">Restaurant Control Center</h2>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">
+                                Signed in as <strong id="admin-username-display">owner</strong> &bull; All changes take effect immediately.
+                            </p>
+                        </div>
+                        <div class="admin-topbar-actions">
+                            <button class="btn btn-secondary btn-sm" id="admin-refresh-btn">
+                                <i class="ri-refresh-line"></i> Refresh
+                            </button>
+                            <button class="btn btn-sm" id="admin-logout-btn" style="background: #dc2626; box-shadow: none;">
+                                <i class="ri-logout-box-r-line"></i> Lock &amp; Logout
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="admin-stats-grid" id="admin-stats-grid">
+                        <div class="admin-stat-card">
+                            <span class="stat-label">Private Orders</span>
+                            <strong class="stat-val" id="stat-total-orders">0</strong>
+                        </div>
+                        <div class="admin-stat-card">
+                            <span class="stat-label">Active Kitchen Queue</span>
+                            <strong class="stat-val" id="stat-pending-orders">0</strong>
+                        </div>
+                        <div class="admin-stat-card">
+                            <span class="stat-label">Gross Revenue</span>
+                            <strong class="stat-val" id="stat-total-revenue">$0.00</strong>
+                        </div>
+                        <div class="admin-stat-card">
+                            <span class="stat-label">Bookings &amp; Messages</span>
+                            <strong class="stat-val" id="stat-bookings-msgs">0</strong>
+                        </div>
+                    </div>
+
+                    <!-- Admin Navigation Tabs -->
+                    <div class="admin-tabs">
+                        <button class="admin-tab-btn active" data-tab="orders">
+                            <i class="ri-file-list-3-line"></i> Private Orders
+                        </button>
+                        <button class="admin-tab-btn" data-tab="pricing">
+                            <i class="ri-price-tag-3-line"></i> Dish Prices &amp; Item Offers
+                        </button>
+                        <button class="admin-tab-btn" data-tab="discounts">
+                            <i class="ri-percent-line"></i> Owner Discounts &amp; Fees
+                        </button>
+                        <button class="admin-tab-btn" data-tab="bookings">
+                            <i class="ri-calendar-check-line"></i> Reservations &amp; Inbox
+                        </button>
+                        <button class="admin-tab-btn" data-tab="security">
+                            <i class="ri-user-settings-line"></i> Credentials &amp; Recovery
+                        </button>
+                        <button class="admin-tab-btn" data-tab="developer" id="tab-btn-developer" style="display: none;">
+                            <i class="ri-key-2-line"></i> Developer API Vault
+                        </button>
+                    </div>
+
+                    <!-- TAB 1: PRIVATE ORDERS -->
+                    <div class="admin-tab-panel active" id="admin-panel-orders">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h3>Private Customer Orders</h3>
+                                <p>Visible exclusively to the Restaurant Owner and authorized staff.</p>
+                            </div>
+                            <select id="admin-order-filter" class="form-control" style="max-width: 210px;">
+                                <option value="all">All Statuses</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Preparing">Preparing</option>
+                                <option value="On The Way">On The Way</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="admin-orders-list" id="admin-orders-list"></div>
+                    </div>
+
+                    <!-- TAB 2: MENU PRICES & ITEM DISCOUNTS -->
+                    <div class="admin-tab-panel" id="admin-panel-pricing">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h3>Menu Price &amp; Dish Discount Editor</h3>
+                                <p>Alter dish prices, set item-level percentage discounts, or mark items sold out.</p>
+                            </div>
+                            <input type="text" id="admin-menu-search" class="form-control" placeholder="Search dish..." style="max-width: 260px;">
+                        </div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Dish</th>
+                                        <th>Category</th>
+                                        <th>Base Price ($)</th>
+                                        <th>Item Discount (%)</th>
+                                        <th>Final Price</th>
+                                        <th>Available</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-menu-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: OWNER DISCOUNTS & PAYMENT SETTINGS -->
+                    <div class="admin-tab-panel" id="admin-panel-discounts">
+                        <div class="admin-two-col">
+                            <!-- Owner Store-Wide Discount -->
+                            <div class="admin-card">
+                                <h4><i class="ri-gift-2-line" style="color: var(--primary-color);"></i> Owner Store-Wide Discount</h4>
+                                <p class="admin-card-sub">Automatically applies a restaurant-wide offer to all customer carts.</p>
+                                <form id="store-discount-form" class="reservation__form">
+                                    <label class="admin-toggle-row">
+                                        <input type="checkbox" id="storeDiscEnabled">
+                                        <span>Enable Store-Wide Discount Banner &amp; Deduction</span>
+                                    </label>
+                                    <div class="form-group">
+                                        <label for="storeDiscLabel">Offer Label</label>
+                                        <input type="text" id="storeDiscLabel" class="form-control" placeholder="e.g. Weekend Feast Special">
+                                    </div>
+                                    <div class="form-group-row">
+                                        <div class="form-group">
+                                            <label for="storeDiscType">Discount Type</label>
+                                            <select id="storeDiscType" class="form-control">
+                                                <option value="percent">Percentage (%)</option>
+                                                <option value="flat">Flat Amount ($)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="storeDiscValue">Discount Value</label>
+                                            <input type="number" id="storeDiscValue" step="0.01" min="0" class="form-control" value="10">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-sm" style="width: 100%;">Save Store-Wide Discount</button>
+                                </form>
+                            </div>
+
+                            <!-- Global Fees, Tax & Payment Modes -->
+                            <div class="admin-card">
+                                <h4><i class="ri-bank-card-line" style="color: var(--primary-color);"></i> Pricing, Tax &amp; Payment Modes</h4>
+                                <p class="admin-card-sub">Control checkout delivery fee, tax %, and allowed payment methods.</p>
+                                <form id="pricing-settings-form" class="reservation__form">
+                                    <div class="form-group-row">
+                                        <div class="form-group">
+                                            <label for="cfgDeliveryFee">Delivery Fee ($)</label>
+                                            <input type="number" id="cfgDeliveryFee" step="0.01" min="0" class="form-control">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cfgFreeThreshold">Free Delivery Over ($)</label>
+                                            <input type="number" id="cfgFreeThreshold" step="0.01" min="0" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cfgTaxRate">Tax Rate (%)</label>
+                                        <input type="number" id="cfgTaxRate" step="0.1" min="0" max="35" class="form-control">
+                                    </div>
+                                    <div class="admin-checkbox-group">
+                                        <label><input type="checkbox" id="pmCard"> Accept Credit / Debit Cards</label>
+                                        <label><input type="checkbox" id="pmUpi"> Accept UPI / Online QR</label>
+                                        <label><input type="checkbox" id="pmCod"> Accept Cash on Delivery / Table</label>
+                                    </div>
+                                    <button type="submit" class="btn btn-sm" style="width: 100%;">Update Pricing &amp; Payment Rules</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Owner Promo Coupons -->
+                        <div class="admin-card" style="margin-top: 1.5rem;">
+                            <h4><i class="ri-coupon-3-line" style="color: var(--primary-color);"></i> Owner Promo / Coupon Codes</h4>
+                            <p class="admin-card-sub">Only you can create, activate, pause, or delete discount promo codes. Validated strictly on server.</p>
+                            <form id="create-coupon-form" class="coupon-creator-grid">
+                                <input type="text" id="newCouponCode" class="form-control" placeholder="Code (e.g. CHEF25)" required>
+                                <select id="newCouponType" class="form-control">
+                                    <option value="percent">% Off</option>
+                                    <option value="flat">$ Flat Off</option>
+                                </select>
+                                <input type="number" id="newCouponVal" step="0.01" min="0.5" class="form-control" placeholder="Value" required>
+                                <input type="number" id="newCouponMin" step="0.01" min="0" class="form-control" placeholder="Min Order ($)" value="0">
+                                <input type="number" id="newCouponMax" step="0.01" min="0" class="form-control" placeholder="Max Cap ($)" value="25">
+                                <button type="submit" class="btn btn-sm">+ Add Promo</button>
+                            </form>
+                            <div id="admin-coupons-list" class="admin-coupons-list"></div>
+                        </div>
+
+                        <!-- Masked Gateway Status for Owner -->
+                        <div class="admin-card" style="margin-top: 1.5rem;">
+                            <h4><i class="ri-shield-check-line" style="color: #16a34a;"></i> Payment Gateway Security Status</h4>
+                            <div id="owner-gateway-status" class="gateway-status-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: RESERVATIONS & MESSAGES -->
+                    <div class="admin-tab-panel" id="admin-panel-bookings">
+                        <div class="admin-two-col">
+                            <div class="admin-card">
+                                <h4><i class="ri-calendar-event-line" style="color: var(--primary-color);"></i> Table Reservations</h4>
+                                <div id="admin-reservations-list" class="admin-feed-list"></div>
+                            </div>
+                            <div class="admin-card">
+                                <h4><i class="ri-mail-unread-line" style="color: var(--primary-color);"></i> Customer Inquiries</h4>
+                                <div id="admin-messages-list" class="admin-feed-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: CREDENTIALS & RECOVERY (OWNER & DEVELOPER ONLY) -->
+                    <div class="admin-tab-panel" id="admin-panel-security">
+                        <div class="admin-card" style="max-width: 620px;">
+                            <h4><i class="ri-shield-user-line" style="color: var(--primary-color);"></i> Change Login Credentials &amp; Owner Recovery Email</h4>
+                            <p class="admin-card-sub">
+                                Only authenticated <strong>Owner</strong> and <strong>Developer</strong> accounts can update their login credentials. Forgot-password emails are always routed to the Owner's email.
+                            </p>
+                            <form id="change-credentials-form" class="reservation__form">
+                                <div class="form-group">
+                                    <label for="credCurrentPassword">Current Password *</label>
+                                    <input type="password" id="credCurrentPassword" class="form-control" placeholder="Verify your current password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="credNewUsername">Username</label>
+                                    <input type="text" id="credNewUsername" class="form-control" placeholder="New username (3-32 chars)">
+                                </div>
+                                <div class="form-group" id="owner-email-group" style="display: none;">
+                                    <label for="credOwnerEmail">Owner Recovery Email (receives reset links &amp; OTPs)</label>
+                                    <input type="email" id="credOwnerEmail" class="form-control" placeholder="owner@yourdomain.com">
+                                </div>
+                                <div class="form-group-row">
+                                    <div class="form-group">
+                                        <label for="credNewPassword">New Password (leave blank to keep current)</label>
+                                        <input type="password" id="credNewPassword" class="form-control" minlength="8" placeholder="Min 8 characters">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="credConfirmPassword">Confirm New Password</label>
+                                        <input type="password" id="credConfirmPassword" class="form-control" minlength="8" placeholder="Confirm new password">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-sm" style="width: 100%;">
+                                    <i class="ri-save-line"></i> Update My Credentials
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- TAB 6: DEVELOPER-ONLY API VAULT -->
+                    <div class="admin-tab-panel" id="admin-panel-developer">
+                        <div class="admin-card dev-vault-card">
+                            <div class="dev-vault-header">
+                                <div>
+                                    <h4><i class="ri-terminal-box-line"></i> Developer Payment Gateway Vault (AES-256 Encrypted)</h4>
+                                    <p class="admin-card-sub">Strictly accessible to authenticated Developer role only. Never exposed to customers or public JS.</p>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" id="dev-rotate-keys-btn">
+                                    <i class="ri-refresh-fill"></i> Rotate Keys
+                                </button>
+                            </div>
+                            <form id="dev-vault-form" class="reservation__form">
+                                <div class="form-group-row">
+                                    <div class="form-group">
+                                        <label for="devProvider">Gateway Provider</label>
+                                        <select id="devProvider" class="form-control">
+                                            <option value="foodman_pay">FoodMan Secure Pay (Built-in Verified)</option>
+                                            <option value="stripe">Stripe PaymentIntents</option>
+                                            <option value="razorpay">Razorpay Gateway</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="devMode">Environment Mode</label>
+                                        <select id="devMode" class="form-control">
+                                            <option value="sandbox">Sandbox / Test Mode</option>
+                                            <option value="live">Live Production Mode</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="devApiKey">Payment Gateway API / Publishable Key</label>
+                                    <input type="text" id="devApiKey" class="form-control mono-input" placeholder="Enter gateway API key">
+                                </div>
+                                <div class="form-group">
+                                    <label for="devSecretKey">Payment Gateway Secret Key (Server Signing)</label>
+                                    <input type="password" id="devSecretKey" class="form-control mono-input" placeholder="Enter gateway secret key">
+                                </div>
+                                <div class="form-group">
+                                    <label for="devWebhookSecret">Webhook Signing Secret</label>
+                                    <input type="password" id="devWebhookSecret" class="form-control mono-input" placeholder="whsec_...">
+                                </div>
+                                <button type="submit" class="btn" style="width: 100%;">
+                                    <i class="ri-save-3-line"></i> Save Encrypted Gateway Credentials
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="admin-card" style="margin-top: 1.5rem;">
+                            <div class="dev-vault-header">
+                                <div>
+                                    <h4><i class="ri-mail-settings-line" style="color: var(--primary-color);"></i> SMTP Email Server (Owner Recovery Mailer)</h4>
+                                    <p class="admin-card-sub">Configure SMTP (e.g. Gmail App Password / Resend / Brevo) to send Forgot Username &amp; Password emails directly to the Owner's inbox.</p>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" id="dev-smtp-test-btn">
+                                    <i class="ri-mail-check-line"></i> Send Test Email
+                                </button>
+                            </div>
+                            <form id="dev-smtp-form" class="reservation__form">
+                                <div class="form-group-row">
+                                    <div class="form-group">
+                                        <label for="smtpHost">SMTP Host</label>
+                                        <input type="text" id="smtpHost" class="form-control" placeholder="smtp.gmail.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="smtpPort">SMTP Port</label>
+                                        <input type="number" id="smtpPort" class="form-control" value="587">
+                                    </div>
+                                </div>
+                                <div class="form-group-row">
+                                    <div class="form-group">
+                                        <label for="smtpUser">SMTP Username</label>
+                                        <input type="text" id="smtpUser" class="form-control" placeholder="alerts@yourrestaurant.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="smtpPass">SMTP App Password</label>
+                                        <input type="password" id="smtpPass" class="form-control" placeholder="Leave blank to keep existing">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="smtpFrom">From Header</label>
+                                    <input type="text" id="smtpFrom" class="form-control" placeholder="FoodMan Security <no-reply@foodmanrestaurant.com>">
+                                </div>
+                                <button type="submit" class="btn btn-sm" style="width: 100%;">
+                                    <i class="ri-save-line"></i> Save SMTP Configuration
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__brand">
+                <div class="logo">
+                    <a href="#home" style="color: var(--primary-color);">
+                        <i class="ri-restaurant-2-fill"></i> Food <span>man</span>
+                    </a>
+                </div>
+                <p>
+                    Bringing families and food enthusiasts together with authentic heritage spices, heartfelt recipes, and fresh dining experiences.
+                </p>
+                <div class="footer__socials">
+                    <a href="#" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="ri-instagram-fill"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="ri-twitter-x-fill"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="ri-youtube-fill"></i></a>
+                </div>
+            </div>
+
+            <div class="footer__col">
+                <h4>Quick Links</h4>
+                <div class="footer__links">
+                    <a href="#home">Home</a>
+                    <a href="#special">Specials</a>
+                    <a href="#menu">Full Menu</a>
+                    <a href="#about">About Our Story</a>
+                    <a href="#reservation">Table Booking</a>
+                    <a href="#contact">Contact & Map</a>
+                </div>
+            </div>
+
+            <div class="footer__col">
+                <h4>Menu Categories</h4>
+                <div class="footer__links">
+                    <a href="#menu">Tandoori Starters</a>
+                    <a href="#menu">Royal Curries</a>
+                    <a href="#menu">Creamy Pastas</a>
+                    <a href="#menu">Artisan Breads & Rice</a>
+                    <a href="#menu">Traditional Sweets</a>
+                </div>
+            </div>
+
+            <div class="footer__col">
+                <h4>Newsletter & Offers</h4>
+                <div class="footer__hours">
+                    <p><i class="ri-time-line"></i> Daily: 11:00 AM - 11:00 PM</p>
+                    <p><i class="ri-truck-line"></i> Free Delivery on orders over $30</p>
+                </div>
+                <p style="font-size: 0.85rem; color: #a1a1aa; margin-top: 1rem;">
+                    Subscribe to receive secret discount codes and seasonal menus:
+                </p>
+                <form class="newsletter__form" id="newsletter-form">
+                    <input type="email" id="newsletter-email" class="newsletter__input" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-sm">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <p>&copy; 2026 FoodMan Restaurant. All rights reserved.</p>
+            <p>
+                <a href="#admin" class="footer-admin-link"><i class="ri-shield-keyhole-line"></i> Owner &amp; Staff Portal</a>
+                &nbsp;&bull;&nbsp; Crafted with <i class="ri-heart-fill" style="color: #ef4444;"></i> for great food.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== SLIDE-OUT CART SIDEBAR & OVERLAY ==================== -->
+    <div class="cart__overlay" id="cart-overlay"></div>
+    <aside class="cart__sidebar" id="cart-sidebar" aria-label="Shopping Cart">
+        <div class="cart__header">
+            <h3><i class="ri-shopping-bag-3-fill" style="color: var(--primary-color);"></i> Your Cart</h3>
+            <button class="close-btn" id="close-cart-btn" aria-label="Close cart">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+
+        <div class="cart__body" id="cart-items">
+            <!-- Dynamically populated by script.js -->
+        </div>
+
+        <div class="cart__footer">
+            <div class="coupon-box">
+                <input type="text" id="coupon-input" class="coupon-input" placeholder="Enter promo code">
+                <button class="btn btn-sm" id="apply-coupon-btn">Apply</button>
+            </div>
+
+            <div class="bill-summary">
+                <div class="bill-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="bill-row" id="store-offer-row" style="display: none;">
+                    <span id="store-offer-label">Owner Special Offer</span>
+                    <span id="cart-store-discount" class="text-success">-$0.00</span>
+                </div>
+                <div class="bill-row" id="discount-row" style="display: none;">
+                    <span>Promo Discount</span>
+                    <span id="cart-discount" class="text-success">-$0.00</span>
+                </div>
+                <div class="bill-row">
+                    <span>Delivery Fee</span>
+                    <span id="cart-delivery">$0.00</span>
+                </div>
+                <div class="bill-row" id="tax-row" style="display: none;">
+                    <span id="tax-label">Tax</span>
+                    <span id="cart-tax">$0.00</span>
+                </div>
+                <div class="bill-row bill-row--total">
+                    <span>Total Amount</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+            </div>
+
+            <button class="btn" id="checkout-btn" style="width: 100%;" disabled>
+                Proceed to Checkout <i class="ri-arrow-right-line"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== ACCESSIBLE CHECKOUT MODAL ==================== -->
+    <dialog class="modal" id="checkout-modal">
+        <div class="modal__header">
+            <h3><i class="ri-secure-payment-line" style="color: var(--primary-color);"></i> Complete Your Order</h3>
+            <button class="close-btn" id="close-checkout-btn" aria-label="Close modal">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+        <div class="modal__body">
+            <div class="checkout-summary">
+                <h5>Order Summary</h5>
+                <div id="checkout-summary-list"></div>
+                <div id="checkout-summary-total"></div>
+            </div>
+
+            <form id="checkout-form" class="reservation__form">
+                <div class="form-group">
+                    <label for="custName">Your Name *</label>
+                    <input type="text" id="custName" name="customerName" class="form-control" placeholder="Full Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="custPhone">Phone Number *</label>
+                    <input type="tel" id="custPhone" name="customerPhone" class="form-control" placeholder="+1 (555) 000-0000" required>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="orderType">Order Type *</label>
+                        <select id="orderType" name="orderType" class="form-control">
+                            <option value="Home Delivery">🛵 Home Delivery</option>
+                            <option value="Dine-In Table">🍽️ Dine-In (At Table)</option>
+                            <option value="Takeaway Pickup">🛍️ Takeaway / Pickup</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMode">Payment Mode *</label>
+                        <select id="paymentMode" name="paymentMode" class="form-control">
+                            <option value="Cash on Delivery">💵 Cash on Delivery / Table</option>
+                            <option value="Credit / Debit Card">💳 Credit / Debit Card</option>
+                            <option value="UPI / Online QR">📱 UPI / QR Code</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="custAddress">Delivery Address / Table Number *</label>
+                    <input type="text" id="custAddress" name="customerAddress" class="form-control" placeholder="Street address or Restaurant Table #" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="custNotes">Cooking Instructions (Optional)</label>
+                    <input type="text" id="custNotes" name="customerNotes" class="form-control" placeholder="Less spicy, extra napkins, cutlery...">
+                </div>
+
+                <button type="submit" class="btn" id="checkout-submit-btn" style="width: 100%; margin-top: 0.75rem;">
+                    <i class="ri-secure-payment-line"></i> Place Order Now
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- ==================== SECURE PAYMENT GATEWAY MODAL ==================== -->
+    <dialog class="modal gateway-modal" id="payment-gateway-modal">
+        <div class="modal__header gateway-modal__header">
+            <div>
+                <h3><i class="ri-lock-2-fill" style="color: #16a34a;"></i> FoodMan Secure Pay</h3>
+                <span class="gateway-session-meta" id="gw-session-meta">Verified Server Session</span>
+            </div>
+            <button class="close-btn" id="close-gateway-btn" aria-label="Cancel payment">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+        <div class="modal__body">
+            <div class="gateway-amount-bar">
+                <div>
+                    <small>Payable Total</small>
+                    <strong id="gw-amount-display">$0.00</strong>
+                </div>
+                <span class="gateway-mode-badge" id="gw-mode-badge">SANDBOX</span>
+            </div>
+
+            <form id="payment-gateway-form" class="reservation__form">
+                <!-- Card Payment Fields -->
+                <div id="gw-card-fields">
+                    <div class="gw-sandbox-helper" id="gw-sandbox-helper" style="display: none;">
+                        <span><i class="ri-flask-line"></i> Test Sandbox Mode</span>
+                        <button type="button" class="btn btn-secondary btn-sm" id="fill-test-card-btn">Fill Test Card</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="gwCardHolder">Cardholder Name *</label>
+                        <input type="text" id="gwCardHolder" class="form-control" placeholder="Name on card">
+                    </div>
+                    <div class="form-group">
+                        <label for="gwCardNumber">Card Number *</label>
+                        <input type="text" id="gwCardNumber" class="form-control mono-input" maxlength="19" placeholder="4111 1111 1111 1111" inputmode="numeric">
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="gwCardExpiry">Expiry (MM/YY) *</label>
+                            <input type="text" id="gwCardExpiry" class="form-control mono-input" maxlength="5" placeholder="12/29" inputmode="numeric">
+                        </div>
+                        <div class="form-group">
+                            <label for="gwCardCvv">CVV *</label>
+                            <input type="password" id="gwCardCvv" class="form-control mono-input" maxlength="4" placeholder="123" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI / QR Fields -->
+                <div id="gw-upi-fields" style="display: none;">
+                    <div class="gw-qr-box">
+                        <div class="gw-qr-svg" id="gw-qr-visual"></div>
+                        <p>Scan with any UPI App or enter your UPI ID below</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="gwUpiId">UPI ID / VPA</label>
+                        <input type="text" id="gwUpiId" class="form-control" placeholder="customer@okaxis">
+                    </div>
+                    <label class="admin-toggle-row" style="margin-bottom: 0.75rem;">
+                        <input type="checkbox" id="gwQrConfirmed">
+                        <span>I have completed payment via QR scan</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn" id="gw-pay-submit-btn" style="width: 100%; margin-top: 0.5rem;">
+                    <i class="ri-shield-check-fill"></i> Authorize &amp; Pay Now
+                </button>
+            </form>
+            <p class="gateway-footer-note">
+                <i class="ri-shield-keyhole-line"></i> End-to-end server signature verified. API keys are never exposed to the browser.
+            </p>
+        </div>
+    </dialog>
+
+    <!-- ==================== PRIVATE ORDER TRACKER MODAL ==================== -->
+    <dialog class="modal" id="track-order-modal">
+        <div class="modal__header">
+            <h3><i class="ri-route-line" style="color: var(--primary-color);"></i> Track Your Private Order</h3>
+            <button class="close-btn" id="close-track-btn" aria-label="Close modal">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+        <div class="modal__body">
+            <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 1rem;">
+                Orders are strictly private. Enter your Order ID and your personal Receipt Access Token to view only your order.
+            </p>
+            <form id="track-order-form" class="reservation__form">
+                <div class="form-group">
+                    <label for="trackOrderId">Order ID *</label>
+                    <input type="text" id="trackOrderId" class="form-control mono-input" placeholder="FM-123456" required>
+                </div>
+                <div class="form-group">
+                    <label for="trackOrderToken">Private Receipt Token *</label>
+                    <input type="text" id="trackOrderToken" class="form-control mono-input" placeholder="Paste your private receipt token" required>
+                </div>
+                <button type="submit" class="btn btn-sm" style="width: 100%;">
+                    <i class="ri-search-line"></i> Check My Order Status
+                </button>
+            </form>
+            <div id="track-order-result" class="order-details-card" style="display: none; margin-top: 1.25rem; margin-bottom: 0;"></div>
+        </div>
+    </dialog>
+
+    <!-- ==================== ORDER SUCCESS MODAL ==================== -->
+    <dialog class="modal" id="order-success-modal">
+        <div class="modal__body success-modal-content">
+            <div class="success-icon">
+                <i class="ri-check-line"></i>
+            </div>
+            <h3>Order Received!</h3>
+            <p>Thank you for dining with FoodMan. Our chefs have fired up the pans and are preparing your meal with care.</p>
+
+            <div class="order-step-tracker">
+                <div class="tracker-step active">
+                    <i class="ri-file-list-3-line"></i>
+                    <span>Confirmed</span>
+                </div>
+                <div class="tracker-step active">
+                    <i class="ri-fire-fill"></i>
+                    <span>Preparing</span>
+                </div>
+                <div class="tracker-step">
+                    <i class="ri-truck-line"></i>
+                    <span>On The Way</span>
+                </div>
+                <div class="tracker-step">
+                    <i class="ri-home-heart-line"></i>
+                    <span>Delivered</span>
+                </div>
+            </div>
+
+            <div class="order-details-card">
+                <div><strong>Order ID:</strong> <span id="success-order-id" style="color: var(--primary-color);">#FM-123456</span></div>
+                <div><strong>Customer:</strong> <span id="success-customer-name">Guest</span></div>
+                <div><strong>Type:</strong> <span id="success-order-type">Home Delivery</span></div>
+                <div><strong>Payment:</strong> <span id="success-payment-status">Confirmed</span></div>
+                <div id="success-txn-row" style="display: none;"><strong>Transaction ID:</strong> <span id="success-txn-id" class="mono-input"></span></div>
+                <div><strong>Total Amount:</strong> <span id="success-order-amount" style="font-weight: 700; color: var(--primary-color);">$0.00</span></div>
+                <div><strong>Private Receipt Token:</strong> <code id="success-access-token" style="font-size: 0.72rem; word-break: break-all;"></code></div>
+            </div>
+
+            <button class="btn" id="close-success-btn" style="width: 100%;">
+                Awesome, Thank You!
+            </button>
+        </div>
+    </dialog>
+
+    <!-- ==================== TOAST NOTIFICATIONS CONTAINER ==================== -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- ==================== FLOATING BACK TO TOP BUTTON ==================== -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script src="script.js"></script>
+</body>
+</html>
