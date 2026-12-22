@@ -41,7 +41,7 @@ function loadEnv(envPath) {
 
 loadEnv(path.join(ROOT_DIR, '.env'));
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 4000);
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const SESSION_COOKIE_NAME = 'foodman_session';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
@@ -631,6 +631,29 @@ function cleanupExpiredSessions() {
 // ---------------------------------------------------------------------------
 // 7. HTTP Request & Response Utilities
 // ---------------------------------------------------------------------------
+function getLocalCorsHeaders(req) {
+    const origin = req.headers.origin;
+    if (!origin) return {};
+    if (origin === 'null') {
+        // file:// local preview: allow public API calls without credentials/cookies
+        return {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type'
+        };
+    }
+    if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
+        return {
+            'Access-Control-Allow-Origin': origin,
+            'Access-Control-Allow-Credentials': 'true',
+            'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type',
+            'Vary': 'Origin'
+        };
+    }
+    return {};
+}
+
 function sendJson(res, statusCode, payload, extraHeaders = {}) {
     const body = JSON.stringify(payload);
     res.writeHead(statusCode, {
@@ -638,6 +661,7 @@ function sendJson(res, statusCode, payload, extraHeaders = {}) {
         'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff',
         'X-Frame-Options': 'DENY',
+        ...(res._corsHeaders || {}),
         ...extraHeaders
     });
     res.end(body);
@@ -992,10 +1016,17 @@ async function handleApi(req, res, pathname, urlObj) {
             orderId,
             orderAccessToken,
             customerName: orderRecord.customerName,
+            customerAddress: orderRecord.customerAddress,
             orderType: `${orderRecord.orderType} (${orderRecord.paymentMode})`,
+            paymentMode: orderRecord.paymentMode,
             paymentStatus: orderRecord.paymentStatus,
             paymentInstrument: orderRecord.paymentInstrument,
             transactionId,
+            items: orderRecord.items,
+            subtotal: orderRecord.subtotal,
+            totalDiscount: orderRecord.totalDiscount,
+            deliveryFee: orderRecord.deliveryFee,
+            taxAmount: orderRecord.taxAmount,
             grandTotal: orderRecord.grandTotal,
             currencySymbol: orderRecord.currencySymbol,
             status: orderRecord.status,
@@ -1063,8 +1094,16 @@ async function handleApi(req, res, pathname, urlObj) {
             orderId,
             orderAccessToken,
             customerName: orderRecord.customerName,
+            customerAddress: orderRecord.customerAddress,
             orderType: `${orderRecord.orderType} (Cash on Delivery)`,
+            paymentMode: orderRecord.paymentMode,
             paymentStatus: orderRecord.paymentStatus,
+            paymentInstrument: orderRecord.paymentInstrument,
+            items: orderRecord.items,
+            subtotal: orderRecord.subtotal,
+            totalDiscount: orderRecord.totalDiscount,
+            deliveryFee: orderRecord.deliveryFee,
+            taxAmount: orderRecord.taxAmount,
             grandTotal: orderRecord.grandTotal,
             currencySymbol: orderRecord.currencySymbol,
             status: orderRecord.status,
@@ -1072,17 +1111,44 @@ async function handleApi(req, res, pathname, urlObj) {
         });
     }
 
-    // ---- PRIVATE SINGLE-ORDER RECEIPT LOOKUP (Requires cryptographic per-order token) ----
-    if (method === 'GET' && pathname === '/api/orders/lookup') {
-        const orderId = urlObj.searchParams.get('orderId');
-        const token = urlObj.searchParams.get('token');
-        const orders = readJsonFile('orders.json', []);
-        const order = orders.find(o => o.orderId === orderId);
-        if (!order || !verifyOrderAccessToken(order, token)) {
-            return sendJson(res, 403, { error: 'Private order access denied. Valid receipt token required.' });
+    // ---- PRIVATE SINGLE-ORDER LOOKUP (Client Name + Order ID, rate-limited) ----
+    if ((method === 'POST' || method === 'GET') && pathname === '/api/orders/lookup') {
+        const ip = getClientIp(req);
+        const limit = checkRateLimit(ip);
+        if (!limit.allowed) {
+            return sendJson(res, 429, { error: `Too many lookup attempts. Try again in ${limit.retryAfterSec}s.` });
         }
+
+        const body = method === 'POST' ? await readBody(req) : {};
+        const rawOrderId = method === 'POST' ? body.orderId : urlObj.searchParams.get('orderId');
+        const rawClientName = method === 'POST' ? (body.clientName || body.customerName) : (urlObj.searchParams.get('clientName') || urlObj.searchParams.get('customerName'));
+
+        const normOrderId = String(rawOrderId || '').trim().replace(/^#/, '').toUpperCase();
+        const normClientName = String(rawClientName || '').trim().toLowerCase();
+
+        if (!normOrderId || !normClientName) {
+            return sendJson(res, 400, { error: 'Please enter both Client Name and Order ID.' });
+        }
+
+        const orders = readJsonFile('orders.json', []);
+        const order = orders.find(o => {
+            const oId = String(o.orderId || '').trim().toUpperCase();
+            const oName = String(o.customerName || '').trim().toLowerCase();
+            if (oId !== normOrderId) return false;
+            const a = Buffer.from(oName);
+            const b = Buffer.from(normClientName);
+            return a.length === b.length && crypto.timingSafeEqual(a, b);
+        });
+
+        if (!order) {
+            recordFailedLogin(ip);
+            return sendJson(res, 404, { error: 'No matching order found for that Client Name and Order ID.' });
+        }
+
+        clearLoginAttempts(ip);
         return sendJson(res, 200, {
             orderId: order.orderId,
+            customerName: order.customerName,
             status: order.status,
             createdAt: order.createdAt,
             orderType: order.orderType,
@@ -1119,7 +1185,7 @@ async function handleApi(req, res, pathname, urlObj) {
         };
         reservations.unshift(rec);
         writeJsonFile('reservations.json', reservations);
-        return sendJson(res, 201, { id: rec.id, message: 'Reservation confirmed' });
+        return sendJson(res, 201, { id: rec.id, message: 'Reservation confirmed', reservation: rec });
     }
 
     if (method === 'POST' && pathname === '/api/contact') {
@@ -1702,11 +1768,19 @@ async function handleApi(req, res, pathname, urlObj) {
 // ---------------------------------------------------------------------------
 const server = http.createServer(async (req, res) => {
     try {
+        res._corsHeaders = getLocalCorsHeaders(req);
         const host = req.headers.host || `localhost:${PORT}`;
         const urlObj = new URL(req.url, `http://${host}`);
         const pathname = urlObj.pathname;
 
         if (pathname.startsWith('/api/')) {
+            if (req.method.toUpperCase() === 'OPTIONS') {
+                res.writeHead(204, {
+                    ...(res._corsHeaders || {}),
+                    'Content-Length': '0'
+                });
+                return res.end();
+            }
             await handleApi(req, res, pathname, urlObj);
         } else {
             serveStatic(req, res, pathname);

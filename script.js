@@ -10,15 +10,32 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/'/g, '&#39;');
     }
 
+    const isRunningOnBackend = window.location.protocol.startsWith('http') &&
+        (window.location.port === '4000');
+    const API_BASE = isRunningOnBackend
+        ? ''
+        : (window.location.hostname === 'localhost' ? 'http://localhost:4000' : 'http://127.0.0.1:4000');
+
     async function apiRequest(url, options = {}) {
-        const res = await fetch(url, {
-            credentials: 'same-origin',
-            headers: {
-                'Content-Type': 'application/json',
-                ...(options.headers || {})
-            },
-            ...options
-        });
+        const targetUrl = url.startsWith('/') ? `${API_BASE}${url}` : url;
+        const credsMode = !API_BASE
+            ? 'same-origin'
+            : (window.location.protocol.startsWith('http') ? 'include' : 'omit');
+
+        let res;
+        try {
+            res = await fetch(targetUrl, {
+                credentials: credsMode,
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(options.headers || {})
+                },
+                ...options
+            });
+        } catch (netErr) {
+            throw new Error('Server is offline. Start it with "npm start" or open http://localhost:4000.');
+        }
+
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
             const err = new Error(data.error || `Request failed (${res.status})`);
@@ -108,8 +125,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const trackOrderModal = document.getElementById('track-order-modal');
     const closeTrackBtn = document.getElementById('close-track-btn');
     const trackOrderForm = document.getElementById('track-order-form');
+    const trackClientNameInput = document.getElementById('trackClientName');
     const trackOrderIdInput = document.getElementById('trackOrderId');
-    const trackOrderTokenInput = document.getElementById('trackOrderToken');
     const trackOrderResult = document.getElementById('track-order-result');
 
     // Success Modal & Other Forms
@@ -967,7 +984,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('success-order-type').textContent = receipt.orderType;
         document.getElementById('success-payment-status').textContent = receipt.paymentStatus + (receipt.paymentInstrument ? ` (${receipt.paymentInstrument})` : '');
         document.getElementById('success-order-amount').textContent = `${sym}${Number(receipt.grandTotal).toFixed(2)}`;
-        document.getElementById('success-access-token').textContent = receipt.orderAccessToken;
 
         const txnRow = document.getElementById('success-txn-row');
         const txnIdEl = document.getElementById('success-txn-id');
@@ -978,15 +994,17 @@ document.addEventListener('DOMContentLoaded', () => {
             txnRow.style.display = 'none';
         }
 
-        // Store ONLY this customer's own single-order token in sessionStorage (tab-private)
+        // Store ONLY this customer's own order ID & client name in sessionStorage (tab-private)
         try {
             sessionStorage.setItem('foodman_my_last_order', JSON.stringify({
                 orderId: receipt.orderId,
-                orderAccessToken: receipt.orderAccessToken
+                customerName: receipt.customerName
             }));
         } catch {
             // ignore
         }
+
+        lastConfirmedOrderReceipt = receipt;
 
         cart = [];
         appliedCouponCode = '';
@@ -1001,25 +1019,183 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast(`🎉 Order #${receipt.orderId} confirmed!`, 'success');
     }
 
+    // =========================================================================
+    // Printable & Downloadable Receipts (Orders & Table Reservations)
+    // =========================================================================
+    let lastConfirmedOrderReceipt = null;
+    let lastTrackedOrderReceipt = null;
+    let lastConfirmedReservation = null;
+    const printableReceiptSheet = document.getElementById('printable-receipt-sheet');
+    const trackReceiptActions = document.getElementById('track-receipt-actions');
+    const reservationSuccessModal = document.getElementById('reservation-success-modal');
+    const closeResSuccessBtn = document.getElementById('close-res-success-btn');
+
+    function buildReceiptShell(title, referenceLabel, referenceVal, bodyHtml) {
+        return `
+            <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:640px;margin:0 auto;border:2px solid #fc7f09;border-radius:14px;padding:24px;background:#fff;color:#18181b;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px dashed #e5e7eb;padding-bottom:14px;margin-bottom:16px;">
+                    <div>
+                        <h2 style="margin:0;color:#fc7f09;font-size:22px;">FoodMan Restaurant</h2>
+                        <div style="font-size:12px;color:#52525b;margin-top:4px;">42 Flavor Street, Gourmet Plaza, Suite 101 &bull; +1 (555) 234-5678</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:11px;text-transform:uppercase;color:#71717a;font-weight:700;">${escapeHtml(referenceLabel)}</div>
+                        <div style="font-size:18px;font-weight:800;color:#18181b;">#${escapeHtml(referenceVal)}</div>
+                    </div>
+                </div>
+                <h3 style="margin:0 0 14px;font-size:16px;text-transform:uppercase;letter-spacing:0.05em;color:#18181b;">${escapeHtml(title)}</h3>
+                ${bodyHtml}
+                <div style="margin-top:20px;padding-top:12px;border-top:1px dashed #d4d4d8;font-size:12px;color:#52525b;text-align:center;">
+                    Please show this receipt at FoodMan Restaurant or upon delivery. Thank you for dining with us!
+                </div>
+            </div>
+        `;
+    }
+
+    function buildOrderReceiptHtml(order) {
+        const sym = order.currencySymbol || '$';
+        const itemsHtml = Array.isArray(order.items) && order.items.length
+            ? `<table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;">
+                <thead>
+                    <tr style="background:#fafaf9;border-bottom:1px solid #e5e7eb;">
+                        <th style="text-align:left;padding:8px;">Dish</th>
+                        <th style="text-align:center;padding:8px;">Qty</th>
+                        <th style="text-align:right;padding:8px;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${order.items.map(i => `
+                        <tr style="border-bottom:1px solid #f4f4f5;">
+                            <td style="padding:8px;">${escapeHtml(i.name)}</td>
+                            <td style="text-align:center;padding:8px;">${Number(i.quantity)}</td>
+                            <td style="text-align:right;padding:8px;">${sym}${Number(i.lineTotal).toFixed(2)}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>`
+            : '';
+
+        const bodyHtml = `
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;background:#fafaf9;padding:12px;border-radius:8px;margin-bottom:12px;">
+                <div><strong>Client Name:</strong> ${escapeHtml(order.customerName)}</div>
+                <div><strong>Status:</strong> ${escapeHtml(order.status || 'Confirmed')}</div>
+                <div><strong>Order Type:</strong> ${escapeHtml(order.orderType)}</div>
+                <div><strong>Date:</strong> ${new Date(order.createdAt || Date.now()).toLocaleString()}</div>
+                ${order.customerAddress ? `<div style="grid-column:span 2;"><strong>Address / Table:</strong> ${escapeHtml(order.customerAddress)}</div>` : ''}
+                <div><strong>Payment:</strong> ${escapeHtml(order.paymentStatus)}${order.paymentInstrument ? ` (${escapeHtml(order.paymentInstrument)})` : ''}</div>
+                ${order.transactionId ? `<div><strong>Transaction ID:</strong> <span style="font-family:monospace;">${escapeHtml(order.transactionId)}</span></div>` : ''}
+            </div>
+            ${itemsHtml}
+            <div style="font-size:13px;display:grid;gap:4px;max-width:280px;margin-left:auto;">
+                ${order.subtotal !== undefined ? `<div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>${sym}${Number(order.subtotal).toFixed(2)}</span></div>` : ''}
+                ${Number(order.totalDiscount) > 0 ? `<div style="display:flex;justify-content:space-between;color:#16a34a;"><span>Discount</span><span>-${sym}${Number(order.totalDiscount).toFixed(2)}</span></div>` : ''}
+                ${order.deliveryFee !== undefined ? `<div style="display:flex;justify-content:space-between;"><span>Delivery Fee</span><span>${Number(order.deliveryFee) === 0 ? 'FREE' : sym + Number(order.deliveryFee).toFixed(2)}</span></div>` : ''}
+                ${Number(order.taxAmount) > 0 ? `<div style="display:flex;justify-content:space-between;"><span>Tax</span><span>${sym}${Number(order.taxAmount).toFixed(2)}</span></div>` : ''}
+                <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;border-top:2px solid #18181b;padding-top:6px;margin-top:4px;">
+                    <span>Total Amount</span><span>${sym}${Number(order.grandTotal).toFixed(2)}</span>
+                </div>
+            </div>
+        `;
+        return buildReceiptShell('Official Order Receipt', 'Order ID', order.orderId, bodyHtml);
+    }
+
+    function buildReservationReceiptHtml(res) {
+        const bodyHtml = `
+            <div style="display:grid;gap:9px;font-size:14px;background:#fafaf9;padding:16px;border-radius:10px;">
+                <div><strong>Guest Name:</strong> ${escapeHtml(res.name)}</div>
+                <div><strong>Phone Number:</strong> ${escapeHtml(res.phone)}</div>
+                <div><strong>Reservation Date:</strong> ${escapeHtml(res.date)}</div>
+                <div><strong>Time Slot:</strong> ${escapeHtml(res.time)}</div>
+                <div><strong>Party Size:</strong> ${escapeHtml(res.guests)}</div>
+                <div><strong>Occasion / Seating:</strong> ${escapeHtml(res.occasion)}</div>
+                ${res.notes ? `<div><strong>Special Requests:</strong> ${escapeHtml(res.notes)}</div>` : ''}
+                <div><strong>Status:</strong> <span style="color:#16a34a;font-weight:700;">Confirmed</span></div>
+                <div><strong>Booked On:</strong> ${new Date(res.createdAt || Date.now()).toLocaleString()}</div>
+            </div>
+            <p style="font-size:12px;color:#52525b;margin-top:12px;">
+                Complimentary welcome drink included for your advance online reservation.
+            </p>
+        `;
+        return buildReceiptShell('Official Table Reservation Pass', 'Booking Ref', res.id, bodyHtml);
+    }
+
+    function printReceiptHtml(innerHtml) {
+        if (!printableReceiptSheet) return;
+        printableReceiptSheet.innerHTML = innerHtml;
+        document.body.classList.add('printing-receipt');
+        const cleanup = () => document.body.classList.remove('printing-receipt');
+        window.addEventListener('afterprint', cleanup, { once: true });
+        window.print();
+        setTimeout(cleanup, 1500);
+    }
+
+    function downloadReceiptFile(filename, innerHtml) {
+        const fullDoc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${escapeHtml(filename)}</title></head><body style="margin:24px;background:#f4f4f5;">${innerHtml}</body></html>`;
+        const blob = new Blob([fullDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Saved ${filename}`, 'success');
+    }
+
+    document.getElementById('print-order-receipt-btn')?.addEventListener('click', () => {
+        if (lastConfirmedOrderReceipt) printReceiptHtml(buildOrderReceiptHtml(lastConfirmedOrderReceipt));
+    });
+    document.getElementById('download-order-receipt-btn')?.addEventListener('click', () => {
+        if (lastConfirmedOrderReceipt) {
+            downloadReceiptFile(`FoodMan-Receipt-${lastConfirmedOrderReceipt.orderId}.html`, buildOrderReceiptHtml(lastConfirmedOrderReceipt));
+        }
+    });
+
+    document.getElementById('print-tracked-receipt-btn')?.addEventListener('click', () => {
+        if (lastTrackedOrderReceipt) printReceiptHtml(buildOrderReceiptHtml(lastTrackedOrderReceipt));
+    });
+    document.getElementById('download-tracked-receipt-btn')?.addEventListener('click', () => {
+        if (lastTrackedOrderReceipt) {
+            downloadReceiptFile(`FoodMan-Receipt-${lastTrackedOrderReceipt.orderId}.html`, buildOrderReceiptHtml(lastTrackedOrderReceipt));
+        }
+    });
+
+    document.getElementById('print-res-receipt-btn')?.addEventListener('click', () => {
+        if (lastConfirmedReservation) printReceiptHtml(buildReservationReceiptHtml(lastConfirmedReservation));
+    });
+    document.getElementById('download-res-receipt-btn')?.addEventListener('click', () => {
+        if (lastConfirmedReservation) {
+            downloadReceiptFile(`FoodMan-Table-${lastConfirmedReservation.id}.html`, buildReservationReceiptHtml(lastConfirmedReservation));
+        }
+    });
+
+    closeResSuccessBtn?.addEventListener('click', () => reservationSuccessModal?.close());
+    reservationSuccessModal?.addEventListener('click', (e) => {
+        if (e.target === reservationSuccessModal) reservationSuccessModal.close();
+    });
+
     closeSuccessBtn?.addEventListener('click', () => orderSuccessModal?.close());
     orderSuccessModal?.addEventListener('click', (e) => {
         if (e.target === orderSuccessModal) orderSuccessModal.close();
     });
 
     // =========================================================================
-    // Private Single-Order Lookup (Customer sees ONLY their own token-verified order)
+    // Private Single-Order Lookup (Client Name + Order ID)
     // =========================================================================
     trackOrderNavBtn?.addEventListener('click', () => {
         try {
             const mine = JSON.parse(sessionStorage.getItem('foodman_my_last_order') || 'null');
             if (mine) {
+                trackClientNameInput.value = mine.customerName || '';
                 trackOrderIdInput.value = mine.orderId || '';
-                trackOrderTokenInput.value = mine.orderAccessToken || '';
             }
         } catch {
             // ignore
         }
+        lastTrackedOrderReceipt = null;
         trackOrderResult.style.display = 'none';
+        if (trackReceiptActions) trackReceiptActions.style.display = 'none';
         trackOrderModal?.showModal();
     });
 
@@ -1030,13 +1206,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     trackOrderForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const clientName = trackClientNameInput.value.trim();
         const orderId = trackOrderIdInput.value.trim().replace(/^#/, '');
-        const token = trackOrderTokenInput.value.trim();
         try {
-            const data = await apiRequest(`/api/orders/lookup?orderId=${encodeURIComponent(orderId)}&token=${encodeURIComponent(token)}`);
+            const data = await apiRequest('/api/orders/lookup', {
+                method: 'POST',
+                body: JSON.stringify({ clientName, orderId })
+            });
+            lastTrackedOrderReceipt = data;
             const sym = data.currencySymbol || '$';
             trackOrderResult.style.display = 'grid';
+            if (trackReceiptActions) trackReceiptActions.style.display = 'grid';
             trackOrderResult.innerHTML = `
+                <div><strong>Client Name:</strong> ${escapeHtml(data.customerName)}</div>
                 <div><strong>Order ID:</strong> #${escapeHtml(data.orderId)}</div>
                 <div><strong>Status:</strong> <span class="badge-pill badge-paid">${escapeHtml(data.status)}</span></div>
                 <div><strong>Payment:</strong> ${escapeHtml(data.paymentMode)} (${escapeHtml(data.paymentStatus)})</div>
@@ -1045,7 +1227,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div><strong>Total Paid:</strong> <strong>${sym}${Number(data.grandTotal).toFixed(2)}</strong></div>
             `;
         } catch (err) {
+            lastTrackedOrderReceipt = null;
             trackOrderResult.style.display = 'none';
+            if (trackReceiptActions) trackReceiptActions.style.display = 'none';
             showToast(err.message, 'warning');
         }
     });
@@ -1069,8 +1253,38 @@ document.addEventListener('DOMContentLoaded', () => {
                     resNotes: fd.get('resNotes')
                 })
             });
-            showToast(`✨ Table reserved! Ref #${resp.id}`, 'success');
+            const rec = resp.reservation || {
+                id: resp.id,
+                name: fd.get('resName'),
+                phone: fd.get('resPhone'),
+                date: fd.get('resDate'),
+                time: fd.get('resTime'),
+                guests: fd.get('resGuests'),
+                occasion: fd.get('resOccasion'),
+                notes: fd.get('resNotes') || '',
+                createdAt: new Date().toISOString()
+            };
+            lastConfirmedReservation = rec;
+
+            document.getElementById('res-success-id').textContent = '#' + rec.id;
+            document.getElementById('res-success-name').textContent = rec.name;
+            document.getElementById('res-success-phone').textContent = rec.phone;
+            document.getElementById('res-success-datetime').textContent = `${rec.date} at ${rec.time}`;
+            document.getElementById('res-success-guests').textContent = `${rec.guests} (${rec.occasion})`;
+
+            const notesRow = document.getElementById('res-success-notes-row');
+            const notesEl = document.getElementById('res-success-notes');
+            if (rec.notes) {
+                notesRow.style.display = 'block';
+                notesEl.textContent = rec.notes;
+            } else {
+                notesRow.style.display = 'none';
+            }
+
+            showToast(`✨ Table reserved! Ref #${rec.id}`, 'success');
             reservationForm.reset();
+            if (resDateInput) resDateInput.value = new Date().toISOString().split('T')[0];
+            reservationSuccessModal?.showModal();
         } catch (err) {
             showToast(err.message, 'warning');
         }
@@ -1115,6 +1329,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // PROTECTED ADMIN & DEVELOPER PORTAL (#page-admin)
     // =========================================================================
     async function checkAdminSessionAndRender() {
+        if (window.location.protocol === 'file:') {
+            adminLoginView.style.display = 'flex';
+            adminDashboardView.style.display = 'none';
+            const note = adminLoginView?.querySelector('.admin-security-note');
+            if (note) {
+                note.innerHTML = `<i class="ri-lock-2-line"></i> Admin login requires the local server URL. <a href="http://localhost:4000/#admin" style="color:var(--primary-color);font-weight:700;text-decoration:underline;">Open http://localhost:4000/#admin</a>`;
+            }
+            return;
+        }
         try {
             const me = await apiRequest('/api/auth/me');
             currentStaffUser = me;

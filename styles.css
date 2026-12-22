@@ -2660,3 +2660,33 @@ dialog.modal::backdrop {
 .link-btn:hover {
     color: var(--primary-color-dark);
 }
+
+/* ==========================================================================
+   Receipt Save / Print Actions & Print Media Layout
+   ========================================================================== */
+.receipt-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+.printable-receipt-sheet {
+    display: none;
+}
+
+@media print {
+    body.printing-receipt > *:not(#printable-receipt-sheet),
+    body.printing-receipt dialog {
+        display: none !important;
+    }
+
+    body.printing-receipt #printable-receipt-sheet {
+        display: block !important;
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 1.5rem;
+        color: #18181b;
+        background: #ffffff;
+    }
+}

@@ -1330,22 +1330,64 @@
         </div>
         <div class="modal__body">
             <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 1rem;">
-                Orders are strictly private. Enter your Order ID and your personal Receipt Access Token to view only your order.
+                Orders are private. Enter your Client Name and Order ID to check your order status.
             </p>
             <form id="track-order-form" class="reservation__form">
                 <div class="form-group">
-                    <label for="trackOrderId">Order ID *</label>
-                    <input type="text" id="trackOrderId" class="form-control mono-input" placeholder="FM-123456" required>
+                    <label for="trackClientName">Client Name *</label>
+                    <input type="text" id="trackClientName" class="form-control" placeholder="Full Name used at checkout" required>
                 </div>
                 <div class="form-group">
-                    <label for="trackOrderToken">Private Receipt Token *</label>
-                    <input type="text" id="trackOrderToken" class="form-control mono-input" placeholder="Paste your private receipt token" required>
+                    <label for="trackOrderId">Order ID *</label>
+                    <input type="text" id="trackOrderId" class="form-control mono-input" placeholder="FM-123456" required>
                 </div>
                 <button type="submit" class="btn btn-sm" style="width: 100%;">
                     <i class="ri-search-line"></i> Check My Order Status
                 </button>
             </form>
             <div id="track-order-result" class="order-details-card" style="display: none; margin-top: 1.25rem; margin-bottom: 0;"></div>
+            <div id="track-receipt-actions" class="receipt-action-row" style="display: none; margin-top: 0.9rem;">
+                <button type="button" class="btn btn-secondary btn-sm" id="print-tracked-receipt-btn">
+                    <i class="ri-printer-line"></i> Print / Save PDF
+                </button>
+                <button type="button" class="btn btn-sm" id="download-tracked-receipt-btn">
+                    <i class="ri-download-2-line"></i> Save Receipt
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ==================== RESERVATION RECEIPT MODAL ==================== -->
+    <dialog class="modal" id="reservation-success-modal">
+        <div class="modal__body success-modal-content">
+            <div class="success-icon">
+                <i class="ri-calendar-check-line"></i>
+            </div>
+            <h3>Table Reserved!</h3>
+            <p>Your table at FoodMan Restaurant is confirmed. Save or print this pass to show at the host desk.</p>
+
+            <div class="order-details-card">
+                <div><strong>Booking Ref:</strong> <span id="res-success-id" style="color: var(--primary-color); font-weight: 700;">#RES-12345</span></div>
+                <div><strong>Guest Name:</strong> <span id="res-success-name">Guest</span></div>
+                <div><strong>Phone:</strong> <span id="res-success-phone">-</span></div>
+                <div><strong>Date &amp; Time:</strong> <span id="res-success-datetime">-</span></div>
+                <div><strong>Guests &amp; Seating:</strong> <span id="res-success-guests">-</span></div>
+                <div id="res-success-notes-row" style="display: none;"><strong>Special Notes:</strong> <span id="res-success-notes"></span></div>
+                <div><strong>Status:</strong> <span class="badge-pill badge-paid">Confirmed</span></div>
+            </div>
+
+            <div class="receipt-action-row" style="margin-bottom: 0.75rem;">
+                <button type="button" class="btn btn-secondary btn-sm" id="print-res-receipt-btn">
+                    <i class="ri-printer-line"></i> Print / Save PDF
+                </button>
+                <button type="button" class="btn btn-sm" id="download-res-receipt-btn">
+                    <i class="ri-download-2-line"></i> Download Pass
+                </button>
+            </div>
+
+            <button class="btn btn-secondary" id="close-res-success-btn" style="width: 100%;">
+                Done
+            </button>
         </div>
     </dialog>
 
@@ -1384,7 +1426,16 @@
                 <div><strong>Payment:</strong> <span id="success-payment-status">Confirmed</span></div>
                 <div id="success-txn-row" style="display: none;"><strong>Transaction ID:</strong> <span id="success-txn-id" class="mono-input"></span></div>
                 <div><strong>Total Amount:</strong> <span id="success-order-amount" style="font-weight: 700; color: var(--primary-color);">$0.00</span></div>
-                <div><strong>Private Receipt Token:</strong> <code id="success-access-token" style="font-size: 0.72rem; word-break: break-all;"></code></div>
+                <div><strong>Track Order:</strong> <span>Use your Client Name &amp; Order ID in Track Order anytime.</span></div>
+            </div>
+
+            <div class="receipt-action-row" style="margin-bottom: 0.75rem;">
+                <button type="button" class="btn btn-secondary btn-sm" id="print-order-receipt-btn">
+                    <i class="ri-printer-line"></i> Print / Save PDF
+                </button>
+                <button type="button" class="btn btn-sm" id="download-order-receipt-btn">
+                    <i class="ri-download-2-line"></i> Download Receipt
+                </button>
             </div>
 
             <button class="btn" id="close-success-btn" style="width: 100%;">
@@ -1392,6 +1443,9 @@
             </button>
         </div>
     </dialog>
+
+    <!-- ==================== PRINTABLE RECEIPT CONTAINER ==================== -->
+    <div id="printable-receipt-sheet" class="printable-receipt-sheet" aria-hidden="true"></div>
 
     <!-- ==================== TOAST NOTIFICATIONS CONTAINER ==================== -->
     <div class="toast-container" id="toast-container" aria-live="polite"></div>
